@@ -74,9 +74,13 @@ new IntersectionObserver(([e])=>{intersects=e.isIntersecting;animateHero()}).obs
 document.addEventListener('visibilitychange',animateHero);
 motion.onchange=()=>{running=!motion.matches;animateHero()};
 const mob=$('#mobile'),menu=$('nav');
-function toggleMenu(show){mob.innerHTML=icon(show?'x':'menu');mob.setAttribute('aria-expanded',show);menu.classList.toggle('show',show)}
+function toggleMenu(show){
+ mob.querySelector('use').setAttribute('href',show?'#x':'#menu');
+ mob.setAttribute('aria-expanded',String(show));
+ menu.classList.toggle('show',show);
+}
 mob.onclick=()=>toggleMenu(!menu.classList.contains('show'));menu.onclick=()=>toggleMenu(false);
-document.addEventListener('click',e=>{if(!e.target.closest('header')&&menu.classList.contains('show'))toggleMenu(false)});
+document.addEventListener('click',e=>{if(menu.classList.contains('show')&&!e.composedPath().includes(mob.closest('header')))toggleMenu(false)});
 function preview(card,item){
  if(!canHover.matches||motion.matches||modal.open)return;
  previewStop();let clear=0,p=null;
@@ -93,7 +97,7 @@ function chip(txt,selected,cb){
 const prevWork=$('#prevWork'),nextWork=$('#nextWork');
 let playlist=[],currentIndex=-1;
 const projectOrder={
- 'Все':['kurs','cub','protect','white'],
+ 'Все':['kurs','cub','protect','white','guess','make','sl','eng','night','char3','jinn','gam','deep1'],
  'Игры':['protect','gam','white','guess','sl']
 };
 function projectsForTag(key){
@@ -154,6 +158,13 @@ modal.addEventListener('keydown',e=>{
   if(!e.repeat)navigateWork(e.key==='ArrowLeft'?-1:1);
  }
 });
+function resetViewerScroll(){
+ modal.scrollTop=0;
+ modal.querySelector('.inside').scrollTop=0;
+}
+window.matchMedia('(orientation: portrait)').addEventListener('change',()=>{
+ if(modal.open)resetViewerScroll();
+});
 function openWork(item,opener){
  previewStop();
  const focused=document.activeElement;
@@ -163,6 +174,8 @@ function openWork(item,opener){
  prevWork.hidden=currentIndex<=0;
  nextWork.hidden=currentIndex<0||currentIndex>=playlist.length-1;
  modal.classList.toggle('hasArrows',!prevWork.hidden||!nextWork.hidden);
+ const number=n=>String(n).padStart(2,'0');
+ $('#workPosition').textContent=currentIndex<0?'':number(currentIndex+1)+' / '+number(playlist.length);
  const isReel=item===reel;
  $('#type').textContent=isReel?'':item.source+' / '+item.title;
  modal.querySelector('.details').style.display=isReel?'none':'';
@@ -178,13 +191,15 @@ function openWork(item,opener){
  else if((focused===prevWork&&prevWork.hidden)||(focused===nextWork&&nextWork.hidden)||!focused.isConnected){
   $('#close').focus({preventScroll:true});
  }
- modal.scrollTop=0;
- modal.querySelector('.inside').scrollTop=0;
+ resetViewerScroll();
  animateHero();
  const v=createVideo();v.controls=true;v.playsInline=true;v.loop=!!item.modes;v.poster=photo(item.poster);v.preload='metadata';
  const fallback=document.createElement('p');fallback.setAttribute('role','status');fallback.textContent='Не удалось воспроизвести видео. Попробуйте обновить страницу';fallback.style.display='none';
  v.onerror=()=>{fallback.style.display='flex'};
  stage.append(v);viewer.append(fallback);stage.classList.toggle('land',!!item.land);
+ // Reserve the right frame before metadata arrives, including on format changes.
+ const ratios={cre:'4/5',jinn:'8/9',deep:'4/3',gam:'1/1',deep1:'1/1'};
+ stage.style.setProperty('--video-ratio',ratios[item.id]||(item.land?'16/9':'9/16'));
  let pending=null,wasPlaying=true;
  function set(src,preserve=false){
   if(preserve && pending===null){pending=v.currentTime;wasPlaying=!v.paused}
@@ -204,7 +219,12 @@ function openWork(item,opener){
   Object.entries(modes).forEach(([name,src],i)=>formats.append(chip(name,i===0,()=>{
    if(formats.children[i].getAttribute('aria-pressed')==='true')return;
    Array.from(formats.children).forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));
-   if(item.sizes){stage.classList.toggle('land',name==='16:9');v.removeAttribute('poster')}
+   if(item.sizes){
+    stage.classList.toggle('land',name==='16:9');
+    stage.style.setProperty('--video-ratio',name.replace(':','/'));
+    v.removeAttribute('poster');
+    resetViewerScroll();
+   }
    set(src,!!item.sizes)
   })));
  }
