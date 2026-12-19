@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101011">
+<title>Александр Дацко — Motion Designer &amp; Video Editor</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.1a1.6 1.6 0 0 1 2.4-1.4l14 7.9a1.6 1.6 0 0 1 0 2.8l-14 7.9A1.6 1.6 0 0 1 5 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.3"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><rect x="7" y="4" width="14" height="13" rx="2"/><path d="M3 9v9a3 3 0 0 0 3 3h10"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="tg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor" stroke="none"/><path fill="#101011" stroke="none" d="M5.2 11.6 18 6.7c.8-.3 1.1.1 1 .8l-2.2 10.1c-.14.69-.66.86-1.23.48l-4.1-3.1c-.6-.44-.58-.75-.08-1.22l4.44-4.17c.28-.29.08-.4-.26-.19l-6.08 3.84c-.55.36-.93.4-1.56.21l-2.67-.83c-.6-.21-.68-.74-.06-1.02Z"/></symbol>
+</svg>
+<header><div class="wrap topbar">
+<a class="logo" href="#top" aria-label="Александр Дацко, в начало"><img alt="" src="assets/mark.svg" width="45" height="29">DATSKO</a>
+<nav id="menuLinks"><a href="#work">Работы</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+<a class="cv" href="assets/resume-datsko.pdf" download="Александр Дацко — Резюме.pdf">Резюме<svg><use href="#down"/></svg></a>
+<button id="mobile" aria-label="Меню" aria-expanded="false" aria-controls="menuLinks"><svg><use href="#menu"/></svg></button>
+</div></header>
+<main>
+<section class="hero wrap" aria-label="Введение">
+<div class="intro"><div class="role mono">Motion Designer <span>/</span> Video Editor</div>
+<h1>Александр<br>Дацко<span>.</span></h1>
+<p>Создаю рекламные креативы в&nbsp;т.ч. для игр и&nbsp;приложений, анимирую интерфейсы и&nbsp;монтирую видео</p>
+<button class="showreel" id="reel"><svg><use href="#play"/></svg>Смотреть шоурил<span>00:32</span></button>
+</div>
+<div class="suite" aria-label="Интерактивный монтажный стол">
+<div class="suiteBar"><span class="ae">Ae</span><span class="tab">Composition</span><b>Showreel 2026</b><span class="dots3">•••</span></div>
+<button class="monitor" id="monitor" aria-label="Открыть шоурил со звуком">
+<video id="object" controlslist="nodownload" draggable="false" aria-hidden="true" muted playsinline loop preload="auto" poster="assets/images/reel.jpg" src="assets/media/reel.mp4"></video>
+<span class="guide" aria-hidden="true"></span><span class="screenPlay"><svg><use href="#play"/></svg></span>
+</button>
+<div class="strip"><button class="loopBtn round" id="pauseHero" aria-label="Приостановить анимацию"><svg><use href="#pause"/></svg></button>
+<span class="time" aria-hidden="true">00:00:00:00</span><span class="dims">1280 × 720 &nbsp; / &nbsp; 30 fps</span><button class="enlarge" aria-label="Смотреть шоурил со звуком"><svg><use href="#expand"/></svg></button></div>
+<div class="timeline"><div class="lane ruler"><div class="lName">Timeline</div><div class="ticks"><span>0s</span><span>08s</span><span>16s</span><span>24s</span><span>32s</span></div></div>
+<div class="lane"><div class="lName"><b></b>Graphics</div><div class="bars"><span style="left:0%;width:21.00%"></span><span style="left:24%;width:25.00%"></span><span style="left:55%;width:14.00%"></span><span style="left:72%;width:28.00%"></span><i style="left:3%"></i><i style="left:16%"></i><i style="left:30%"></i><i style="left:44%"></i><i style="left:58%"></i><i style="left:66%"></i><i style="left:79%"></i><i style="left:91%"></i></div></div><div class="lane"><div class="lName"><b></b>Footage</div><div class="bars"><span style="left:0%;width:10.00%"></span><span style="left:10.4%;width:26.60%"></span><span style="left:37.4%;width:26.60%"></span><span style="left:64.4%;width:18.60%"></span><span style="left:83.4%;width:16.50%"></span></div></div><div class="lane"><div class="lName"><b></b>Sound</div><div class="bars"><span style="left:0%;width:100.00%"></span></div></div><div class="seek"><i></i><input aria-label="Позиция в шоуриле" type="range" min="0" max="31.96" step="0.04" value="0"></div></div></div>
+</section>
+<section class="work wrap" id="work"><div class="workHead">
+<h2>Работы<sup id="amount"></sup></h2>
+<div id="filters" role="group" aria-label="Фильтр работ"></div>
+<div class="introMask"><p id="tagline" aria-live="polite"></p></div></div>
+<div id="projects"></div>
+</section>
+<section class="wrap about" id="about">
+<div><h2>Обо мне</h2><p class="meta">Москва &nbsp; / &nbsp; Удалённо<br>Дата рождения — 15.06.2001</p>
+<a class="contactSmall" href="https://t.me/Alex_Creoss" target="_blank" rel="noopener"><svg class="tg" aria-hidden="true"><use href="#tg"/></svg> @Alex_Creoss</a></div>
+<div class="bio">
+<p>Я Александр Дацко — моушн-дизайнер и монтажёр. Делаю ролики по техническому заданию от подбора материалов до финального сведения звука</p>
+<div class="special">
+<article><h3>Монтаж и звук</h3>Подбираю геймплей и музыку, делаю AI-озвучку, монтирую видео, добавляю субтитры, цветокоррекцию и саунд-дизайн</article>
+<article><h3>Графика и анимация</h3>Анимирую интерфейсы, типографику и 2D-персонажей. Встраиваю запись экрана в мокап смартфона</article>
+<article><h3>Композитинг</h3>Использую кеинг для замены фона и трекинг для привязки графики к движению в кадре. Синхронизирую артикуляцию с AI-речью (липсинг)</article>
+<article><h3>Ресайзы и A/B-тестирование</h3>Меняю первые секунды, монтаж и графику в версиях для A/B-тестирования. Адаптирую композицию под 16:9, 9:16, 4:5 и 1:1</article>
+</div>
+<p class="communicate">Люблю работать в команде. Обсуждаю задачи с заказчиками. Быстро осваиваю новые инструменты под конкретную задачу</p>
+<div class="docs"><a href="assets/resume-datsko.pdf" download="Александр Дацко — Резюме.pdf">Резюме PDF <svg><use href="#down"/></svg></a>
+</div>
+</div></section>
+<section class="wrap about"><h2>Опыт</h2><div class="chron">
+<article><div>Июль 2026 — настоящее время</div><h3>Motion Designer, Videomaker</h3><span>KichDev · Фриланс · Удалённо</span>
+<p>Создаю рекламу игр и приложений с нуля по ТЗ. Подбираю материалы, собираю композиции, озвучиваю ролики с помощью AI и готовлю ресайзы</p></article>
+<article><div>Сентябрь — ноябрь 2026</div><h3>Motion Designer, Shorts Maker</h3><span>Школа иностранных языков Anecole · Удалённо</span>
+<p>Монтировал короткие видео и создавал рекламные креативы для YouTube Shorts, TikTok и других площадок</p></article>
+<article><div>Март 2025 — июль 2026</div><h3>Motion Designer</h3><span>Объединение самозанятых креативщиков · Удалённо</span>
+<p>Готовил креативы по брифам заказчиков в сфере гемблинга, биржевой торговли, фармацевтики и потребительских товаров. В части проектов использовал нейросети</p></article>
+</div></section>
+<section class="wrap about"><h2>Инструменты</h2><div class="chron tools">
+<article><h3>Монтаж и графика</h3><p>Adobe After Effects, Adobe Premiere Pro, Adobe Photoshop</p></article>
+<article><h3>2D-анимация</h3><p>Adobe Animate, Spine 2D</p></article>
+<article><h3>AI-озвучка и липсинг</h3><p>ElevenLabs, Sync Labs, HeyGen, Higgsfield, MiniMax</p></article></div></section>
+<section class="wrap about"><h2>Образование</h2><div class="chron">
+<article><div>2019 — 2023</div><h3>Донской государственный технический университет</h3>
+<span>ДГТУ · Ростов-на-Дону · Высшее образование</span><p>«Информационные системы и технологии», очный бакалавриат. Профиль «Медиакоммуникации и мультимедийные технологии»</p></article>
+<article><div>2012 — 2016</div><h3>Художественная школа</h3></article></div></section>
+</main>
+<footer class="wrap" id="contacts">
+<div><h2>Контакты</h2><a href="#top" class="round" aria-label="В начало"><svg><use href="#up"/></svg></a></div>
+<div class="social">
+<a href="https://t.me/Alex_Creoss" target="_blank" rel="noopener"><svg class="tg" aria-hidden="true"><use href="#tg"/></svg> Telegram · @Alex_Creoss <svg><use href="#ext"/></svg></a>
+<a class="mail" href="mailto:23datsko1@gmail.com">23datsko1@gmail.com <svg><use href="#ext"/></svg></a>
+</div>
+<div class="signature mono">© 2026 Александр Дацко<img alt="" src="assets/mark.svg" width="38"></div>
+</footer>
+<dialog id="modal" aria-labelledby="modalName">
+<div class="inside">
+<div class="viewerHead"><span class="mono" id="type"></span><button class="round" id="close" aria-label="Закрыть просмотр" autofocus><svg><use href="#x"/></svg></button></div>
+<div class="viewerFrame">
+<button type="button" class="round workArrow" id="prevWork" aria-label="Предыдущее видео" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+<div id="viewer"></div>
+<button type="button" class="round workArrow" id="nextWork" aria-label="Следующее видео" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+</div>
+<div class="details"><div><h2 id="modalName" aria-live="polite"></h2><p id="desc"></p></div><div id="further"></div></div>
+</div></dialog>
+</body></html>
