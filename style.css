@@ -358,3 +358,23 @@ h3{margin:0 0 7px;letter-spacing:-.03em;color:var(--white);font-size:18px}
  .multi .toolbar .chip{padding-inline:7px}
  .multi .resizeLabel svg{display:none}
 }
+
+/* Language selection stays visible outside the mobile menu. */
+.languages{margin-left:auto;display:flex;align-items:center;gap:2px;border-radius:24px;padding:3px;border:1px solid #39393e;background:#19191c;font-size:12px;line-height:1;font-weight:800;letter-spacing:.025em}
+.languages>*{display:grid;place-items:center;min-width:37px;min-height:32px;border-radius:20px}
+.languages a{color:#d2d2d5}
+.languages a:hover,.languages a:focus-visible{background:#ff603721;color:#ff8966}
+.languages [aria-current]{background:#353538;color:var(--white)}
+.topbar .cv{margin-left:16px}
+@media(min-width:691px) and (max-width:999px){
+ .topbar nav{position:static;transform:none;margin:auto;gap:clamp(14px,2.4vw,25px)}
+ .languages{margin-left:0}
+ .topbar .cv{margin-left:10px;padding-inline:14px;gap:7px}
+}
+@media(max-width:690px){
+ .topbar .cv{margin-left:0}
+ .languages>*{min-width:33px;min-height:31px}
+ .languages{font-size:11px}
+}
+@media(max-width:419px){.logo span{display:none}.topbar .logo img{width:37px}}
+@media(max-width:350px){.topbar .cv{padding-inline:10px;gap:5px}}

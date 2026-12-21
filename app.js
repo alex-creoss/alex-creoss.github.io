@@ -1,39 +1,41 @@
 'use strict';
 const $=s=>document.querySelector(s), icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
-const photo=k=>'assets/images/'+k+'.jpg',film=k=>'assets/media/'+k+'.mp4';
+const assets=document.documentElement.lang==='en'?'../assets/':'assets/';
+const photo=k=>assets+'images/'+k+'.jpg',film=k=>assets+'media/'+k+'.mp4';
+const languageLink=$('.languages a');
+if(location.protocol==='file:')languageLink.href+='index.html';
+function syncLanguageLink(){
+ languageLink.hash=location.hash;
+}
+syncLanguageLink();
+window.addEventListener('hashchange',syncLanguageLink);
 const tr=(a,b,c,skew=false)=>'<span class="trio">'+[a,b,c].map(k=>(skew?'<b>':'')+'<img alt="" src="'+photo(k)+'">'+(skew?'</b>':'')).join('')+'</span>';
-const filters=['Все','Игры','Shorts/Reels/TT','AI и липсинг','2D Animation','Подкасты'];
-const notes=[
- 'Игровая реклама, короткие видео, анимация и подкасты',
- 'Геймплей, анимация интерфейсов и ресайзы для разных площадок',
- 'Вертикальный монтаж с ведущими, субтитрами и графикой',
- 'Использование ИИ в видео и синхронизация речи и мимики в роликах на разных языках',
- '2D-спрайты в движении. Бег, атака и работа со скелетом',
- 'Интервью и разговорные видео с графикой и обработкой звука'
-];
+const {filters,notes}=copy;
 const resize=k=>({'16:9':k,'9:16':k+'vt','4:5':k+'mid','1:1':k+'sq'});
-const reel={id:'reel',title:'Шоурил 2026',source:'Александр Дацко',text:'Подборка работ по игровой рекламе, монтажу коротких видео, AI-липсингу и 2D-анимации',file:'reel',poster:'reel',duration:'00:32',land:true};
+const reel={id:'reel',title:copy.reel,file:'reel',poster:'reel',duration:'00:32',land:true};
 const projects=[
-{id:'guess',title:'Guess the Price',source:'Игры',groups:[1],art:tr('skin-raider','skin-nog','skin-crackshot',true),duration:'00:22',land:true,sizes:resize('guess'),
-text:'Реклама приложения со скинами для Fortnite в формате викторины о ценах на новогодние образы'},
-{id:'protect',title:'Protect Base',source:'Игры',groups:[1],duration:'00:19',land:true,text:'Реклама аддона для Minecraft с ловушками и механизмами для защиты базы'},
-{id:'white',title:'Whiteout Survival',source:'Игры',groups:[1],art:tr('white','w2','w3'),duration:'01:00',
-text:'Реклама мобильной игры Whiteout Survival для англоязычной аудитории'},
-{id:'make',title:'Shorts про ИИ',source:'Короткие видео',groups:[2],duration:'00:27',text:'Обзор трёх модов для Claude Code в формате вертикального видео со сжатой подачей'},
-{id:'sl',title:'Slender Man',source:'Игры',groups:[1],duration:'00:27',land:true,sizes:resize('sl'),text:'Реклама приложения со скинами для Fortnite в формате сравнения цен на примере одного скина'},
-{id:'cub',title:'Факты о тачках',source:'Короткие видео',groups:[2],duration:'00:36',text:'Короткий выпуск о малоизвестных деталях мультфильма «Тачки»'},
-{id:'eng',title:'Время суток на английском',source:'Короткие видео',groups:[2,3],art:tr('eng','eng2','eng3'),duration:'00:11',text:'Мини-урок английского от Anecole с названиями времени суток и их переводом на русский'},
-{id:'char3',title:'Character Animation',source:'Персонажная анимация',groups:[4],external:'https://www.behance.net/gallery/165608405/Character-Animation',duration:'Behance',text:'Пример 2D-анимации игрового персонажа в Spine'},
-{id:'night',title:'KURS · Ночное видение',source:'Короткие видео',groups:[2],duration:'01:04',text:'Вертикальный ролик KURS о принципе работы приборов ночного видения'},
-{id:'deep1',title:'Уличное интервью',source:'AI и липсинг',groups:[3],duration:'00:35',text:'Испанская версия уличного интервью с AI-липсингом'},
-{id:'gam',title:'Gambling Spin',source:'Игры',groups:[1],duration:'00:24',text:'Реклама игры с колесом фортуны и бонусами за вращение'},
-{id:'tl',title:'Подкаст про трейдинг',source:'Подкасты',groups:[5],duration:'01:40',land:true,text:'Фрагмент подкаста о трейдинге и техническом анализе биржевых графиков'},
-{id:'kurs',title:'KURS · Пуля в космосе',source:'Короткие видео',groups:[2],duration:'00:49',text:'Вертикальный ролик KURS о том, возможен ли выстрел в космосе и что произойдёт с пулей'},
-{id:'jinn',title:'Character Animation 2',source:'Персонажная анимация',groups:[4],file:'jinn1',art:'<img alt="" src="assets/images/jinn.png">',duration:'2D',text:'Анимация бега и атаки джинна в Spine 2D с отдельными версиями для просмотра движения скелета',modes:{'Атака':'jinn1','Бег':'jinn3','Атака · скелет':'jinn0','Бег · скелет':'jinn2'},links:[['Открыть на Behance','https://www.behance.net/gallery/170675097/Character-Animation-2']]},
-{id:'deep',title:'ИИ-Липсинг подкасте',source:'Подкасты',groups:[3,5],duration:'00:27',land:true,text:'Англоязычная версия фрагмента подкаста с синхронизацией мимики и речи с помощью ИИ'},
-{id:'cre',title:'Cheetah',source:'Короткие видео',groups:[2],duration:'00:20',text:'Реклама мобильного сервиса для трейдинга'},
-{id:'ex',title:'TG-Bot Creative',source:'Короткие видео',groups:[2],art:tr('ex1','ex','ex2'),duration:'00:15',text:'Реклама Telegram-бота для трейдинга'}
-].map(item=>({file:item.external?null:item.id,poster:item.id,...item}));
+ {id:'guess',groups:[1],art:tr('skin-raider','skin-nog','skin-crackshot',true),duration:'00:22',land:true,sizes:resize('guess')},
+ {id:'protect',groups:[1],duration:'00:19',land:true},
+ {id:'white',groups:[1],art:tr('white','w2','w3'),duration:'01:00'},
+ {id:'make',groups:[2],duration:'00:27'},
+ {id:'sl',groups:[1],duration:'00:27',land:true,sizes:resize('sl')},
+ {id:'cub',groups:[2],duration:'00:36'},
+ {id:'eng',groups:[2,3],art:tr('eng','eng2','eng3'),duration:'00:11'},
+ {id:'char3',groups:[4],external:'https://www.behance.net/gallery/165608405/Character-Animation',duration:'Behance'},
+ {id:'night',groups:[2],duration:'01:04'},
+ {id:'deep1',groups:[3],duration:'00:35'},
+ {id:'gam',groups:[1],duration:'00:24'},
+ {id:'tl',groups:[5],duration:'01:40',land:true},
+ {id:'kurs',groups:[2],duration:'00:49'},
+ {id:'jinn',groups:[4],file:'jinn1',art:'<img alt="" src="'+assets+'images/jinn.png">',duration:'2D',modes:Object.fromEntries(copy.moves.map((label,i)=>[label,['jinn1','jinn3','jinn0','jinn2'][i]])),links:[[copy.behance,'https://www.behance.net/gallery/170675097/Character-Animation-2']]},
+ {id:'deep',groups:[3,5],category:5,duration:'00:27',land:true},
+ {id:'cre',groups:[2],duration:'00:20'},
+ {id:'ex',groups:[2],art:tr('ex1','ex','ex2'),duration:'00:15'}
+].map(item=>{
+ const [title,text]=copy.projects[item.id];
+ const source=copy.sources[(item.category||item.groups[0])-1];
+ return {title,text,source,file:item.external?null:item.id,poster:item.id,...item};
+});
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)'),canHover=window.matchMedia('(hover:hover) and (pointer:fine)');
 const clip=$('#object'),pause=$('#pauseHero'),modal=$('#modal'),gallery=$('#projects'),viewer=$('#viewer'),seek=$('.seek input');
 let running=!motion.matches,intersects=true,previewStop=()=>{},lastCard=null,raf;
@@ -65,7 +67,7 @@ clip.onseeked=drawTime;
 seek.oninput=()=>{clip.currentTime=+seek.value;drawTime()};
 function animateHero(){
  const should=running&&!modal.open&&!document.hidden&&intersects;
- pause.innerHTML=icon(running?'pause':'play');pause.setAttribute('aria-label',running?'Приостановить анимацию':'Включить анимацию');
+ pause.innerHTML=icon(running?'pause':'play');pause.setAttribute('aria-label',running?copy.pause:copy.play);
  if(should){clip.muted=true;clip.play().catch(()=>{if(running&&!modal.open&&intersects&&!document.hidden){running=false;animateHero()}})}
  else clip.pause();
 }
@@ -97,15 +99,15 @@ function chip(txt,selected,cb){
 const prevWork=$('#prevWork'),nextWork=$('#nextWork');
 let playlist=[],currentIndex=-1;
 const projectOrder={
- 'Все':['kurs','cub','protect','white','guess','make','sl','eng','night','char3','jinn','gam','deep1'],
- 'Игры':['protect','gam','white','guess','sl']
+ 0:['kurs','cub','protect','white','guess','make','sl','eng','night','char3','jinn','gam','deep1'],
+ 1:['protect','gam','white','guess','sl']
 };
 function projectsForTag(key){
  const index=filters.indexOf(key);
  const list=projects.filter(item=>!index||item.groups.includes(index));
- const first=projectOrder[key]||[];
+ const first=projectOrder[index]||[];
  function rank(item){
-  if(key==='Shorts/Reels/TT'&&item.id==='eng')return first.length+1;
+  if(index===2&&item.id==='eng')return first.length+1;
   const position=first.indexOf(item.id);
   return position<0?first.length:position;
  }
@@ -122,8 +124,8 @@ function filter(key){
  for(const item of list){
  const el=document.createElement(item.external?'a':'button');el.className='card '+item.id;
  const tag=icon(item.external?'ext':'play')+item.duration;
- el.innerHTML='<span class="cover"><span class="coverArt">'+(item.art||'<img alt="" src="'+photo(item.poster)+'">')+'</span><span class="badge">'+tag+'</span>'+(item.sizes?'<span class="sizeCount">'+icon('stack')+'4 формата</span>':'')+'</span><span class="cardTitle">'+item.title+icon('ext')+'</span><span class="caption">'+item.groups.map(i=>filters[i]).join(' · ')+'</span>';
- if(item.external){el.href=item.external;el.target='_blank';el.rel='noopener';el.setAttribute('aria-label',item.title+' на Behance')}
+ el.innerHTML='<span class="cover"><span class="coverArt">'+(item.art||'<img alt="" src="'+photo(item.poster)+'">')+'</span><span class="badge">'+tag+'</span>'+(item.sizes?'<span class="sizeCount">'+icon('stack')+copy.formats+'</span>':'')+'</span><span class="cardTitle">'+item.title+icon('ext')+'</span><span class="caption">'+item.groups.map(i=>filters[i]).join(' · ')+'</span>';
+ if(item.external){el.href=item.external;el.target='_blank';el.rel='noopener';el.setAttribute('aria-label',item.title+' '+copy.onBehance)}
  else{
  el.onmouseenter=()=>preview(el,item);el.onmouseleave=()=>previewStop();
  playlist.push({item,el});
@@ -139,7 +141,7 @@ filters.forEach((name,i)=>{
  button.setAttribute('aria-controls','projects');
  $('#filters').append(button);
 });
-filter('Все');
+filter(filters[0]);
 function releasePlayer(){
  const video=viewer.querySelector('video');
  if(video){
@@ -200,7 +202,7 @@ function openWork(item,opener){
  resetViewerScroll();
  animateHero();
  const v=createVideo();v.controls=true;v.playsInline=true;v.loop=!!item.modes;v.poster=photo(item.poster);v.preload='metadata';
- const fallback=document.createElement('p');fallback.setAttribute('role','status');fallback.textContent='Не удалось воспроизвести видео. Попробуйте обновить страницу';fallback.style.display='none';
+ const fallback=document.createElement('p');fallback.setAttribute('role','status');fallback.textContent=copy.error;fallback.style.display='none';
  v.onerror=()=>{fallback.style.display='flex'};
  stage.append(v);viewer.append(fallback);stage.classList.toggle('land',!!item.land);
  // Reserve the right frame before metadata arrives, including on format changes.
@@ -220,7 +222,7 @@ function openWork(item,opener){
  const modes=item.sizes||item.modes;
  if(modes){
   const bar=document.createElement('div');bar.className='toolbar';
-  if(item.sizes)bar.innerHTML='<span class="resizeLabel">'+icon('stack')+'Ресайзы</span>';
+  if(item.sizes)bar.innerHTML='<span class="resizeLabel">'+icon('stack')+copy.resize+'</span>';
   const formats=document.createElement('div');formats.className='variants';bar.append(formats);viewer.append(bar);
   Object.entries(modes).forEach(([name,src],i)=>formats.append(chip(name,i===0,()=>{
    if(formats.children[i].getAttribute('aria-pressed')==='true')return;
