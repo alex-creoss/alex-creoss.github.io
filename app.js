@@ -132,7 +132,13 @@ function filter(key){
  gallery.append(el);
  }
 }
-for(const f of filters)$('#filters').append(chip(f,f==='Все',()=>filter(f)));
+const profileIcons=['grid','games','shorts','spark','layers','mic'];
+filters.forEach((name,i)=>{
+ const button=chip(name,i===0,()=>filter(name));
+ button.insertAdjacentHTML('afterbegin',icon('profile-'+profileIcons[i]));
+ button.setAttribute('aria-controls','projects');
+ $('#filters').append(button);
+});
 filter('Все');
 function releasePlayer(){
  const video=viewer.querySelector('video');
@@ -208,7 +214,7 @@ function openWork(item,opener){
    if(wasPlaying)v.play().catch(()=>{});
   };
   fallback.style.display='none';
-  v.src=film(src);
+  v.src=isReel?clip.src:film(src);
   if(wasPlaying)v.play().catch(()=>{});
  }
  const modes=item.sizes||item.modes;

@@ -7,11 +7,18 @@
 <meta name="theme-color" content="#101011">
 <title>Александр Дацко — Motion Designer &amp; Video Editor</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=fallacy">
+<script src="app.js?v=fallacy" defer></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="profile-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="profile-games" viewBox="0 0 24 24"><path d="M7 6h10q3 0 4 5l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-5 4-5M6 11h4m-2-2v4m7-1h.1m2.8-2h.1"/></symbol>
+<symbol id="profile-shorts" viewBox="0 0 24 24"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 9l5 3-5 3z"/></symbol>
+<symbol id="profile-spark" viewBox="0 0 24 24"><path d="M10 3Q9 11 2 12q7 1 8 9 1-8 8-9-7-1-8-9M19 2v6m-3-3h6"/></symbol>
+<symbol id="profile-layers" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="profile-mic" viewBox="0 0 24 24"><path d="M9 5a3 3 0 1 1 6 0v7a3 3 0 1 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6"/></symbol>
+<symbol id="profile-filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></symbol>
 <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.1a1.6 1.6 0 0 1 2.4-1.4l14 7.9a1.6 1.6 0 0 1 0 2.8l-14 7.9A1.6 1.6 0 0 1 5 20Z"/></symbol>
@@ -41,7 +48,7 @@
 <div class="suite" aria-label="Интерактивный монтажный стол">
 <div class="suiteBar"><span class="ae">Ae</span><span class="tab">Composition</span><b>Showreel 2026</b><span class="dots3">•••</span></div>
 <button class="monitor" id="monitor" aria-label="Открыть шоурил со звуком">
-<video id="object" controlslist="nodownload" draggable="false" aria-hidden="true" muted playsinline loop preload="auto" poster="assets/images/reel.jpg" src="assets/media/reel.mp4"></video>
+<video id="object" controlslist="nodownload" draggable="false" aria-hidden="true" muted playsinline loop preload="auto" poster="assets/images/reel.jpg" src="assets/media/reel.mp4?v=fallacy"></video>
 <span class="guide" aria-hidden="true"></span><span class="screenPlay"><svg><use href="#play"/></svg></span>
 </button>
 <div class="strip"><button class="loopBtn round" id="pauseHero" aria-label="Приостановить анимацию"><svg><use href="#pause"/></svg></button>
@@ -51,7 +58,10 @@
 </section>
 <section class="work wrap" id="work"><div class="workHead">
 <h2>Работы<sup id="amount"></sup></h2>
-<div id="filters" role="group" aria-label="Фильтр работ"></div>
+<div class="profilePicker">
+<div id="profileHint"><svg aria-hidden="true"><use href="#profile-filter"/></svg>Выберите интересующий профиль</div>
+<div id="filters" role="group" aria-labelledby="profileHint"></div>
+</div>
 <div class="introMask"><p id="tagline" aria-live="polite"></p></div></div>
 <div id="projects"></div>
 </section>
